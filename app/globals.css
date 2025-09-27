@@ -1,0 +1,378 @@
+@import "tailwindcss";
+@import "prosemirror-view/style/prosemirror.css";
+
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Light theme palette */
+  --background: #f7f9ff;
+  --foreground: #181c33;
+  --card: #ffffff;
+  --card-foreground: #181c33;
+  --popover: #ffffff;
+  --popover-foreground: #181c33;
+  --primary: #5b4bff;
+  --primary-foreground: #f6f7ff;
+  --secondary: #e8ecff;
+  --secondary-foreground: #2a3156;
+  --muted: #edf1ff;
+  --muted-foreground: #4d5680;
+  --accent: #f3e7ff;
+  --accent-foreground: #2f1f6a;
+  --destructive: #ff5b79;
+  --destructive-foreground: #fff5f7;
+  --border: #dbe1ff;
+  --input: #dbe1ff;
+  --ring: #5b4bff;
+  /* Charts tuned to AI Buddy palette */
+  --chart-1: #5b4bff;
+  --chart-2: #3c7cff;
+  --chart-3: #2ab7ff;
+  --chart-4: #2dd6c7;
+  --chart-5: #ff8fcb;
+  /* Sidebar */
+  --sidebar: #eef1ff;
+  --sidebar-foreground: #181c33;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #e9f1ff;
+  --sidebar-accent-foreground: #1f2546;
+  --sidebar-border: #dfe4ff;
+  --sidebar-ring: var(--ring);
+  /* Font fallbacks; will be overridden by CSS variables from layout when loaded */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter,
+    "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "JetBrains Mono", "Liberation Mono", "Courier New", monospace;
+  /* Radius and shadows */
+  --radius: 0.6rem;
+  --shadow-2xs: 0 1px 2px rgba(22, 30, 60, 0.05);
+  --shadow-xs: 0 2px 6px rgba(22, 30, 60, 0.06);
+  --shadow-sm: 0 4px 12px rgba(22, 30, 60, 0.07);
+  --shadow: 0 8px 20px rgba(22, 30, 60, 0.08);
+  --shadow-md: 0 12px 28px rgba(22, 30, 60, 0.09);
+  --shadow-lg: 0 16px 36px rgba(22, 30, 60, 0.1);
+  --shadow-xl: 0 20px 44px rgba(22, 30, 60, 0.12);
+  --shadow-2xl: 0 24px 60px rgba(22, 30, 60, 0.14);
+  /* Scrollbar tokens */
+  --sb-size: 8px;
+  --sb-size-h: 8px;
+  --sb-radius: 6px;
+  --sb-thumb: rgba(91, 75, 255, 0.4);
+  --sb-thumb-hover: rgba(91, 75, 255, 0.6);
+  --sb-track: transparent;
+}
+
+.dark {
+  /* Elevated dark palette */
+  --background: #0d1324;
+  --foreground: #f2f5ff;
+  --card: #131a33;
+  --card-foreground: #f2f5ff;
+  --popover: #131a33;
+  --popover-foreground: #f2f5ff;
+  --primary: #8f7bff;
+  --primary-foreground: #0f112d;
+  --secondary: #1c2444;
+  --secondary-foreground: #dbe2ff;
+  --muted: #20294d;
+  --muted-foreground: #a9b2d9;
+  --accent: #2a1f48;
+  --accent-foreground: #e3d9ff;
+  --destructive: #ff6f91;
+  --destructive-foreground: #210610;
+  --border: #27325a;
+  --input: #27325a;
+  --ring: #8f7bff;
+  --chart-1: #8f7bff;
+  --chart-2: #5c9bff;
+  --chart-3: #36d6ff;
+  --chart-4: #40e0c2;
+  --chart-5: #ff9ad9;
+  --sidebar: #131a33;
+  --sidebar-foreground: #f2f5ff;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #1d2644;
+  --sidebar-accent-foreground: #f2f5ff;
+  --sidebar-border: #202b4c;
+  --sidebar-ring: var(--ring);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter,
+    "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "JetBrains Mono", "Liberation Mono", "Courier New", monospace;
+  --radius: 0.6rem;
+  --shadow-2xs: 0 1px 2px rgba(6, 9, 18, 0.4);
+  --shadow-xs: 0 2px 6px rgba(6, 9, 18, 0.45);
+  --shadow-sm: 0 4px 12px rgba(6, 9, 18, 0.5);
+  --shadow: 0 8px 20px rgba(6, 9, 18, 0.55);
+  --shadow-md: 0 12px 28px rgba(6, 9, 18, 0.6);
+  --shadow-lg: 0 16px 36px rgba(6, 9, 18, 0.65);
+  --shadow-xl: 0 20px 44px rgba(6, 9, 18, 0.7);
+  --shadow-2xl: 0 24px 60px rgba(6, 9, 18, 0.75);
+  --sb-thumb: rgba(143, 123, 255, 0.45);
+  --sb-thumb-hover: rgba(143, 123, 255, 0.65);
+  --sb-track: transparent;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  
+  @font-face {
+    font-family: "geist";
+    font-style: normal;
+    font-weight: 100 900;
+    src: url(/fonts/geist.woff2) format("woff2");
+  }
+  
+  @font-face {
+    font-family: "geist-mono";
+    font-style: normal;
+    font-weight: 100 900;
+    src: url(/fonts/geist-mono.woff2) format("woff2");
+  }
+}
+
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
+
+
+
+.skeleton {
+  * {
+    pointer-events: none !important;
+  }
+  
+  *[class^="text-"] {
+    color: transparent;
+    @apply rounded-md bg-foreground/20 select-none animate-pulse;
+  }
+  
+  .skeleton-bg {
+    @apply bg-foreground/10;
+  }
+  
+  .skeleton-div {
+        @apply bg-foreground/20 animate-pulse;
+    }
+}
+
+/* Scrollbar design for code blocks (hover reveal, no layout shift) */
+pre {
+  scrollbar-gutter: stable;
+}
+
+pre::-webkit-scrollbar {
+  height: var(--sb-size-h);
+}
+
+pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+pre:hover::-webkit-scrollbar-track {
+  background: var(--sb-track);
+}
+
+pre::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: var(--sb-radius);
+}
+
+pre:hover::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
+}
+
+pre:hover::-webkit-scrollbar-thumb:hover {
+  background: var(--sb-thumb-hover);
+}
+
+
+
+  /* Markdown table cells: wrap with bounds */
+  .markdown-table-cell {
+    min-width: 12rem;   /* wider minimum to reduce extreme wrapping */
+    max-width: 22rem;   /* cap width to trigger scroll when too many cols */
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  /* Improve mobile behavior: narrower columns on small screens */
+  @media (max-width: 640px) {
+    .markdown-table-cell {
+      min-width: 8rem;
+      max-width: 14rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .markdown-table-cell {
+      min-width: 7rem;
+      max-width: 12rem;
+    }
+  }
+
+
+  /* Ensure inline code wraps properly ======================= */
+  code {
+    word-break: break-word;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+ 
+
+  /* Custom animations */
+  @keyframes spin-slow {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 20s linear infinite;
+  }
+
+  /* Typing cursor animation for streaming indicator */
+  @keyframes blink {
+    0%, 50% {
+      opacity: 1;
+    }
+    51%, 100% {
+      opacity: 0;
+    }
+  }
+
+  
+
+/* Hover-revealed scrollbars (global, no layout shift) */
+/* Reserve gutter so appearance doesn't change layout */
+/* 
+
+/* Firefox: keep thin gutter always; reveal via colors on hover */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*:hover {
+  scrollbar-color: var(--sb-thumb) var(--sb-track);
+}
+
+/* WebKit/Blink: keep gutter size always; reveal on hover via colors */
+*::-webkit-scrollbar {
+  width: var(--sb-size);
+  height: var(--sb-size-h);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*:hover::-webkit-scrollbar-track {
+  background: var(--sb-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: var(--sb-radius);
+}
+
+*:hover::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
+}
+
+*:hover::-webkit-scrollbar-thumb:hover {
+  background: var(--sb-thumb-hover);
+}
+
+
+/* ProseMirror Editor - Remove focus outline */
+.ProseMirror {
+  outline: none !important;
+}
+
+.ProseMirror:focus,
+.ProseMirror-focused {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
+
+
+
+
